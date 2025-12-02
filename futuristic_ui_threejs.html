@@ -145,6 +145,10 @@
 
 <div class="toggle-btn toggle-left" onclick="toggleLeft()">≡</div>
 <div class="side-bar" id="leftBar">
+  <div class="side-title">PROJECT SETTINGS</div>
+  <div class="side-item">Project Name:</div>
+  <input type="text" id="projectNameInput" placeholder="Enter project name" style="width:100%; padding:6px; margin-bottom:12px; background:rgba(0,20,40,0.6); border:1px solid rgba(0,180,255,0.4); color:#9fd6ff; border-radius:4px; pointer-events:auto;">
+
   <div class="side-title">ANALYTICS FEED</div>
   <div class="side-item">CPU Load: <span class="side-pulse">42%</span></div>
   <div class="side-item">Memory: 68%</div>
@@ -204,5 +208,35 @@ function toggleRight() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 </script>
+  <!-- Modal System -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-md hidden items-center justify-center z-50">
+    <div id="modalBox" class="bg-gray-900 bg-opacity-80 border border-cyan-400 rounded-2xl shadow-2xl p-6 w-1/3 text-cyan-200">
+      <h2 id="modalTitle" class="text-xl font-bold mb-4"></h2>
+      <div id="modalContent" class="space-y-4"></div>
+      <div class="flex justify-end mt-6">
+        <button onclick="closeModal()" class="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 rounded-xl">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(title, contentHTML) {
+      document.getElementById('modalTitle').innerHTML = title;
+      document.getElementById('modalContent').innerHTML = contentHTML;
+      document.getElementById('modalOverlay').classList.remove('hidden');
+      document.getElementById('modalOverlay').classList.add('flex');
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+      document.getElementById('modalOverlay').classList.remove('flex');
+    }
+    // Example sidebar button triggers
+    function triggerModelSelect() {
+      openModal('Select Component', `<label class='block mb-2'>Choose Component</label><select class='w-full p-2 rounded bg-gray-800 border border-cyan-500'><option>Motor</option><option>Sensor</option><option>Frame</option></select>`);
+    }
+    function triggerUploadModel() {
+      openModal('Upload Model File', `<input type='file' class='w-full p-2 rounded bg-gray-800 border border-cyan-500'/>`);
+    }
+  </script>
 </body>
 </html>
